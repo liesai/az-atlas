@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Atlas · __TITLE__</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <button id="mobile-filters" class="square" aria-label="Afficher les filtres" data-i="menu"></button>
+    <svg viewBox="0 0 38 38" aria-hidden="true" width="36" height="36">
+      <path fill="#1845ac" d="M1 25.4 19 16l18 9.4L19 35z"/>
+      <path fill="#1376eb" stroke="#fff" stroke-width="1.5" d="M.6 18.7 19 9.1l18.4 9.6L19 28.3z"/>
+      <path fill="#55b9ff" stroke="#fff" stroke-width="1.5" d="M.6 12 19 2.4 37.4 12 19 21.6z"/>
+      <path fill="#e6f7ff" d="M12 12 19 8.35 26 12 19 15.65z"/>
+    </svg>
+    <div>Atlas <span>Azure</span></div>
+    <button id="collapse" class="square" aria-label="Replier les filtres" title="Replier les filtres" data-i="panel"></button>
+  </div>
+  <nav aria-label="Vues">
+    <button data-tab="map" aria-current="page"><i data-i="map"></i>Carte</button>
+    <button data-tab="inventory"><i data-i="list"></i>Inventaire</button>
+    <button data-tab="links"><i data-i="route"></i>Relations</button>
+  </nav>
+  <div class="header-end">
+    <button id="stamp" class="quiet" title="Voir la couverture de la collecte"><i data-i="clock"></i><span></span></button>
+    <button id="help" class="square" data-i="help" aria-label="Aide" title="Aide et raccourcis"></button>
+    <div class="menu-wrap">
+      <button id="export" class="primary" aria-expanded="false" aria-controls="menu"><i data-i="download"></i><span>Exporter</span><i data-i="down"></i></button>
+      <div id="menu" class="popover" hidden>
+        <h3>Vue filtrée</h3>
+        <button data-out="svg"><i data-i="picture"></i>Schéma vectoriel<b>SVG</b></button>
+        <button data-out="png"><i data-i="picture"></i>Image haute résolution<b>PNG</b></button>
+        <button data-out="drawio"><i data-i="pen"></i>Schéma modifiable<b>DRAW.IO</b></button>
+        <button data-out="mmd"><i data-i="code"></i>Diagramme Mermaid<b>MMD</b></button>
+        <hr>
+        <button data-out="inventory"><i data-i="list"></i>Inventaire<b>CSV</b></button>
+        <button data-out="links"><i data-i="route"></i>Relations<b>CSV</b></button>
+        <hr>
+        <h3>Capture complète</h3>
+        <button data-out="json"><i data-i="code"></i>Modèle de données<b>JSON</b></button>
+      </div>
+    </div>
+  </div>
+</header>
+<div id="examples" hidden aria-label="Choix de la démonstration"></div>
+<main>
+  <div id="veil" hidden></div>
+  <aside id="filters" aria-label="Filtres">
+    <div class="scope">
+      <div class="eyebrow"><i data-i="cloud"></i>Abonnement <button id="close-filters" class="square" aria-label="Fermer les filtres" data-i="x"></button></div>
+      <h1 id="sub"></h1>
+      <div id="scope-totals"></div>
+      <div class="searchbox"><i data-i="search"></i><input type="search" id="search" aria-label="Rechercher dans la carte" placeholder="Rechercher…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div id="filter-scroll">
+      <section class="group-section">
+        <div class="section-title"><h2>Groupes de ressources</h2><span class="count" id="group-count"></span></div>
+        <div id="groups"></div>
+        <button id="empty-toggle" class="quiet" hidden></button>
+      </section>
+      <section class="facet-section">
+        <div class="section-title"><h2>Filtres</h2><button id="reset" class="link" type="button">Effacer</button></div>
+        <label for="region">Région</label>
+        <div class="selectbox"><i data-i="globe"></i><select id="region"></select><i data-i="down"></i></div>
+        <label for="family">Catégorie</label>
+        <div class="selectbox"><i data-i="layers"></i><select id="family"></select><i data-i="down"></i></div>
+        <label for="role">Rôle architectural</label>
+        <div class="selectbox"><i data-i="network"></i><select id="role"></select><i data-i="down"></i></div>
+        <label for="service">Service</label>
+        <div class="selectbox"><i data-i="cube"></i><select id="service"></select><i data-i="down"></i></div>
+        <label class="check"><input type="checkbox" id="subnets" checked><span>Sous-réseaux intégrés</span><span class="count" id="subnet-count"></span></label>
+        <label class="check"><input type="checkbox" id="neighbors"><span>Inclure les voisins directs</span></label>
+        <div id="arch-options">
+          <label class="check"><input type="checkbox" id="captions" checked><span>Libellés des relations</span></label>
+          <label class="check" title="Regrouper les instances du même type et groupe ayant les mêmes relations visibles"><input type="checkbox" id="compact" checked><span>Regrouper les répétitions</span></label>
+        </div>
+      </section>
+    </div>
+    <button id="coverage" class="coverage"><i data-i="shield"></i><span><b>Collecte en lecture seule</b><small id="source"></small></span><i data-i="right"></i></button>
+  </aside>
+  <div id="work">
+    <div id="toolbar">
+      <button id="expand" class="square" data-i="panel" title="Afficher les filtres" aria-label="Afficher les filtres"></button>
+      <div class="selectbox flat" id="modebox">
+        <i data-i="layers"></i>
+        <select id="mode" aria-label="Regrouper les ressources">
+          <option value="architecture">Architecture</option>
+          <option value="group">Par groupe de ressources</option>
+          <option value="services">Services par groupe</option>
+          <option value="groups">Liens entre groupes</option>
+          <option value="region">Par région</option>
+          <option value="family">Par catégorie</option>
+        </select><i data-i="down"></i>
+      </div>
+      <button id="network" class="pill" aria-pressed="false" title="Réseau et ressources raccordées"><i data-i="network"></i>Réseau</button>
+      <button id="explain" class="pill" title="Lire les rôles et explorer les ensembles reliés" aria-label="Lire les rôles et explorer les ensembles reliés"><i data-i="list"></i><span>Analyse</span></button>
+      <button id="leave-focus" class="pill" hidden><span></span><i data-i="x"></i></button>
+      <div id="totals" role="status"></div>
+      <button id="fullscreen" class="square" data-i="expand" aria-label="Plein écran" title="Plein écran"></button>
+    </div>
+    <div id="content">
+      <section id="map" aria-label="Schéma d’architecture">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0" aria-label="Carte interactive des ressources"><g id="scene"></g></svg>
+        <div id="zoom" class="float">
+          <button class="square" id="minus" data-i="minus" title="Réduire" aria-label="Réduire"></button>
+          <button id="scale" title="Taille réelle">100 %</button>
+          <button class="square" id="plus" data-i="plus" title="Agrandir" aria-label="Agrandir"></button>
+          <div class="separator"></div>
+          <button class="square" id="fit" data-i="fit" title="Ajuster à la vue (F)" aria-label="Ajuster à la vue"></button>
+        </div>
+        <div id="legend" class="float"></div>
+      </section>
+      <section id="table" hidden aria-label="Données de la carte"></section>
+      <section id="empty" hidden><i data-i="search"></i><h2>Aucun résultat</h2><p id="empty-text"></p><button id="clear" class="secondary">Réinitialiser la vue</button></section>
+    </div>
+  </div>
+  <aside id="details" hidden aria-label="Détails">
+    <div class="detail-toolbar"><strong id="detail-kind">Ressource</strong><button id="close" class="square" data-i="x" aria-label="Fermer les détails"></button></div>
+    <div id="detail-body"></div>
+  </aside>
+</main>
+<dialog id="modal">
+  <div class="detail-toolbar"><h2 id="modal-title"></h2><button class="square" id="dismiss" data-i="x" aria-label="Fermer" autofocus></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<noscript>Activez JavaScript pour explorer la carte ou ouvrez directement le fichier architecture.svg.</noscript>
+<script type="application/json" id="atlas-data">__MODEL__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

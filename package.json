@@ -1,0 +1,16 @@
+{
+  "name": "az-atlas",
+  "version": "2.0.0",
+  "private": true,
+  "repository": "github:liesai/az-atlas",
+  "description": "Carte locale et exportable d’un abonnement à partir d’Azure CLI",
+  "type": "module",
+  "engines": { "node": ">=18.17" },
+  "bin": { "az-atlas": "./atlas.mjs" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "examples": "node examples/generate.mjs",
+    "demo": "node atlas.mjs --demo",
+    "start": "node atlas.mjs"
+  }
+}

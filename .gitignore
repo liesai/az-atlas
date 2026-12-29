@@ -1,0 +1,23 @@
+rapports/
+reports/
+dist/
+# Modèles et exports de capture, y compris avec --out hors de rapports/
+.az-atlas
+architecture.json
+architecture.mmd
+architecture.svg
+architecture.png
+architecture.drawio
+groupes.svg
+groupes.drawio
+inventaire.csv
+relations.csv
+index.html
+!azatlas/static/index.html
+node_modules/
+*.local.*
+*.log
+.env*
+*.zip
+.DS_Store
+coverage/
